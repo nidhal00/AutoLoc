@@ -1,10 +1,7 @@
 package tn.esprit.autoloc.domain;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDate;
 
@@ -23,10 +20,13 @@ public class Maintenance {
     @Column(nullable = false)
     private LocalDate dateDebut;
 
-    // facultative : une maintenance en cours n'a pas encore de date de fin
+    @Column
     private LocalDate dateFin;
 
     @Column(length = 500)
     private String description;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_vehicule", nullable = false)
+    private Vehicule vehicule;
 }

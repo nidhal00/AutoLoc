@@ -1,20 +1,18 @@
 package tn.esprit.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Table(name = "contrat")
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class Contrat {
 
     @Id
@@ -30,4 +28,11 @@ public class Contrat {
     @Column(nullable = false)
     private boolean valide;
 
+    @OneToOne
+    @JoinColumn(name = "id_reservation", nullable = false, unique = true)
+    private Reservation reservation;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "contrat", fetch = FetchType.LAZY)
+    private List<Paiement> paiements;
 }
