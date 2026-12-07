@@ -100,3 +100,20 @@ les tests unitaires sont vus en 5ᵉ année (module DevOps). Ne pas lancer les p
 - [x] Atelier 0 : environnement (JDK 17, IntelliJ, MySQL, Postman, Git), README v0
 - [x] Atelier 1 : projet Spring Boot + Maven, connexion MySQL, 9 entités JPA, génération du schéma
 - [ ] Atelier 2 : associations, cascade et fetch
+
+
+## Avancement
+
+Le dépôt contient désormais toutes les couches de l'API :
+
+| Couche | Contenu |
+|---|---|
+| `domain` | 9 entités JPA avec leurs associations et les énumérations |
+| `repository` | Interfaces Spring Data JPA et méthodes dérivées (mots-clés) |
+| `service` / `service/impl` | Couche métier, dont la tarification (patron Stratégie) |
+| `service/tarification` | Stratégies de tarification : standard, week-end, longue durée, entreprise |
+| `web/controller` | Contrôleurs REST (CRUD et recherches) |
+| `web/dto` + `mapper` | DTO (records) et conversion Entité <-> DTO avec MapStruct |
+| `exception`, `validation`, `config` | Gestion globale des erreurs, validation métier, configuration Swagger |
+
+Documentation Swagger une fois l'application lancée : `http://localhost:8080/swagger-ui/index.html`
