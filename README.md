@@ -48,10 +48,10 @@ AutoLoc
         └── resources/application.properties
 ```
 
-## Modèle de domaine (Atelier 1)
+## Modèle de domaine (Ateliers 1 et 2)
 
-Neuf entités JPA, sans association pour l'instant (elles sont ajoutées à l'Atelier 2 avec les stratégies de cascade et de fetch).
-Toutes utilisent `@GeneratedValue(strategy = GenerationType.IDENTITY)` et Lombok (`@Getter`, `@Setter`, `@NoArgsConstructor`, `@AllArgsConstructor`).
+Neuf entités JPA reliées par des associations (`@ManyToOne`, `@OneToMany`, `@ManyToMany`, `@OneToOne`) avec leurs stratégies de fetch.
+Toutes utilisent `@GeneratedValue(strategy = GenerationType.IDENTITY)` et Lombok (`@Getter`, `@Setter`, `@NoArgsConstructor`).
 
 | Entité (table) | Attributs |
 |---|---|
@@ -99,12 +99,12 @@ les tests unitaires sont vus en 5ᵉ année (module DevOps). Ne pas lancer les p
 
 - [x] Atelier 0 : environnement (JDK 17, IntelliJ, MySQL, Postman, Git), README v0
 - [x] Atelier 1 : projet Spring Boot + Maven, connexion MySQL, 9 entités JPA, génération du schéma
-- [ ] Atelier 2 : associations, cascade et fetch
+- [x] Atelier 2 : associations entre entités
+- [x] Atelier 4 : repositories Spring Data JPA et couche service
+- [x] Atelier 5 : contrôleurs REST
+- [x] Atelier 6 : DTO et mappers MapStruct
 
-
-## Avancement
-
-Le dépôt contient désormais toutes les couches de l'API :
+Le dépôt contient toutes les couches de l'API :
 
 | Couche | Contenu |
 |---|---|
@@ -116,4 +116,4 @@ Le dépôt contient désormais toutes les couches de l'API :
 | `web/dto` + `mapper` | DTO (records) et conversion Entité <-> DTO avec MapStruct |
 | `exception`, `validation`, `config` | Gestion globale des erreurs, validation métier, configuration Swagger |
 
-Documentation Swagger une fois l'application lancée : `http://localhost:8080/swagger-ui/index.html`
+Documentation Swagger une fois l'application lancée (port 8080 par défaut) : `http://localhost:8080/swagger-ui/index.html`
